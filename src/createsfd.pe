@@ -1,0 +1,69 @@
+#!/usr/bin/fontforge -script
+#
+# createsfd.pe
+# This file is part of TTF-9800.
+#
+
+New()
+# 既定エンコーディングは Latin-1 なので U+00FF より上のスロットが無く、
+# 半角カナ等の Import が "Unicode value (ffxx) not in font, ignored" で捨てられる
+Reencode("UnicodeBmp")
+ScaleToEm(140,20)
+Import("work.d/u*.svg")
+SelectChanged()
+SetWidth(80)
+
+# 全角￥だけは全角 1 文字ぶん。svg.d/uffe5.svg も 160 幅のキャンバスで描いてある
+# （BDF の U+FFE5 が 16x16 の全角グリフなので、半角セルには収まらない）。
+Select(0uffe5)
+SetWidth(160)
+
+# スペースは svg.d に対応するファイルが無く Import では作られないので、
+# 中身の無いグリフとしてここで作る。無いと U+0020 が .notdef（豆腐）になる。
+Select(0u0020)
+SetWidth(80)
+
+ScaleToEm(1000)
+
+# 行間 0。ascent 875 + descent 125 = em 1000 = 16 ドットちょうど（14 ドット / 2 ドット）で、
+# 16px 描画時に行送りが 16px、ベースラインが上から 14px と BDF の FONT_ASCENT に一致する。
+# hhea / OS/2 typo / OS/2 win の 3 組すべてを同じ値にする。参照する組は環境ごとに違い、
+# どれか 1 つでも大きいとそこだけ行間が開く（fsSelection の USE_TYPO_METRICS は
+# FontForge が既定で立てるが、それを見ない実装があるため）。
+# *IsOffset は「計算値からの相対」指定なので必ず 0 にしてから絶対値を入れる。
+SetOS2Value("HHeadAscentIsOffset", 0)
+SetOS2Value("HHeadDescentIsOffset", 0)
+SetOS2Value("TypoAscentIsOffset", 0)
+SetOS2Value("TypoDescentIsOffset", 0)
+SetOS2Value("WinAscentIsOffset", 0)
+SetOS2Value("WinDescentIsOffset", 0)
+SetOS2Value("HHeadAscent", 875)
+SetOS2Value("HHeadDescent", -125)
+SetOS2Value("HHeadLineGap", 0)
+SetOS2Value("TypoAscent", 875)
+SetOS2Value("TypoDescent", -125)
+SetOS2Value("TypoLineGap", 0)
+SetOS2Value("WinAscent", 875)
+SetOS2Value("WinDescent", 125)
+
+# ヒントは最終的な em でないと意味が無いので ScaleToEm の後に打つ。
+# AutoHint() が PostScript 系のヒント、AutoInstr() がそれを元にした
+# TrueType の命令列（TTF に載るのはこちら）。
+#
+# SetFontOrder(2) は必須。SVG から Import した輪郭は 3 次ベジエで、
+# TrueType の命令は 2 次曲線にしか付かないため、cubic のままだと
+# AutoInstr() は fpgm/prep/cvt だけ作ってグリフの命令列を 1 個も出さずに黙って終わる。
+# Generate("ttf") はどのみち 2 次へ変換するので、ここで先に変換しておく。
+SetFontOrder(2)
+SelectAll()
+AutoHint()
+AutoInstr()
+
+Save("ttf-9800.sfd")
+
+#RenameGlyphs("Adobe Glyph List")
+SetFontNames("TTF_9800", "TTF-9800", "TTF-9800", "Regular", " ", "001.000")
+Generate("compiled/ttf-9800.ttf", "ttf")
+
+Close()
+Quit()

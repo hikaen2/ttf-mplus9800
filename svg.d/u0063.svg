@@ -1,0 +1,13 @@
+<svg width="80" height="160">
+<g transform="scale(1,-1) translate(5,-135)">
+
+    <g stroke="black" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+
+        <path d="M 70,50 A 31,35 0 1,1 70,20"/>
+
+
+    </g>
+
+</g>
+</svg>

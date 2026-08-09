@@ -1,0 +1,17 @@
+<svg width="80" height="160">
+<g transform="scale(1,-1) translate(5,-135)">
+
+    <g stroke="black" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+
+        <circle cx="35" cy="65" r="10" stroke="none" fill="black"/>
+
+        <circle cx="35" cy="15" r="10" stroke="none" fill="black"/>
+
+        <polyline points="40,10 40,0 30,-10"/>
+
+
+    </g>
+
+</g>
+</svg>

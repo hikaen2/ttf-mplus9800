@@ -1,0 +1,19 @@
+<svg width="80" height="160">
+<g transform="scale(1,-1) translate(5,-135)">
+
+    <g stroke="black" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+
+        <path d="M 10,55 A 30,15 0 0,0 70,55"/>
+        <path d="M 10,55 A 30,15 0 0,1 40,40"/>
+
+        <path d="M 40,40 A 32,20 0 1,0 10,10"/>
+
+
+
+
+
+    </g>
+
+</g>
+</svg>

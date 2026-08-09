@@ -1,0 +1,13 @@
+<svg width="80" height="160">
+<g transform="scale(1,-1) translate(5,-135)">
+
+    <g stroke="black" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+
+        <circle cx="35" cy="5" r="10" stroke="none" fill="black"/>
+
+
+    </g>
+
+</g>
+</svg>

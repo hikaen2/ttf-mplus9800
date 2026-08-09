@@ -1,0 +1,17 @@
+<svg width="80" height="160">
+<g transform="scale(1,-1) translate(5,-135)">
+
+    <g stroke="black" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+
+        <path d="M 10,70 A 30,30 0 0,0 70,70"/>
+
+        <polyline points="70,70 70,60 40,40 40,30"/>
+
+        <polyline points="40,10 40,0"/>
+
+
+    </g>
+
+</g>
+</svg>

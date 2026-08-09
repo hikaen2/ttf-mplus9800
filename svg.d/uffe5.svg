@@ -1,0 +1,19 @@
+<svg width="160" height="160">
+<g transform="scale(1,-1) translate(5,-135)">
+
+    <g stroke="black" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+
+        <polyline points="40,120 80,60 120,120"/>
+
+        <polyline points="80,60 80,-10"/>
+
+        <polyline points="30,60 130,60"/>
+
+        <polyline points="30,30 130,30"/>
+
+
+    </g>
+
+</g>
+</svg>
